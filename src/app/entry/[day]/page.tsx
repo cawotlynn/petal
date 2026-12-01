@@ -1,8 +1,39 @@
+"use client";
+
+import { useState } from "react";
+import { supabase } from "@/lib/supabase";
+
 export default function EntryPage() {
+  const [mood, setMood] = useState(0);
+const handleSave = async () => {
+  const { error } = await supabase
+    .from("entries")
+    .insert([
+      {
+        day: 5,
+        mood,
+        smile_answer: smileAnswer,
+        challenge_answer: challengeAnswer,
+        growth_answer: growthAnswer,
+      },
+    ]);
+
+  if (error) {
+  console.error(error);
+  alert(JSON.stringify(error));
+  return;
+}
+
+  alert("Petal saved! 🌸");
+};
+  const [smileAnswer, setSmileAnswer] = useState("");
+  const [challengeAnswer, setChallengeAnswer] = useState("");
+  const [growthAnswer, setGrowthAnswer] = useState("");
+
   return (
     <main className="min-h-screen bg-pink-50 p-8">
       <h1 className="text-4xl font-bold text-pink-600 mb-6">
-        🌸 Today's Petal
+        Today&apos;s Petal 🌸
       </h1>
 
       <div className="space-y-6 max-w-xl">
@@ -25,12 +56,18 @@ export default function EntryPage() {
           </p>
 
           <div className="flex gap-3 text-3xl">
-            <button>😔</button>
-            <button>😕</button>
-            <button>😐</button>
-            <button>🙂</button>
-            <button>😄</button>
+
+            <button onClick={() => setMood(1)}>😔</button>
+            <button onClick={() => setMood(2)}>😕</button>
+            <button onClick={() => setMood(3)}>😐</button>
+            <button onClick={() => setMood(4)}>🙂</button>
+            <button onClick={() => setMood(5)}>😄</button>
+
           </div>
+
+          <p className="mt-2">
+            Selected mood: {mood}
+          </p>
         </div>
 
         <div>
@@ -39,6 +76,10 @@ export default function EntryPage() {
           </p>
 
           <textarea
+            value={smileAnswer}
+            onChange={(e) =>
+              setSmileAnswer(e.target.value)
+            }
             className="w-full border rounded-lg p-3 mt-2"
             rows={3}
           />
@@ -50,6 +91,10 @@ export default function EntryPage() {
           </p>
 
           <textarea
+            value={challengeAnswer}
+            onChange={(e) =>
+              setChallengeAnswer(e.target.value)
+            }
             className="w-full border rounded-lg p-3 mt-2"
             rows={3}
           />
@@ -62,22 +107,27 @@ export default function EntryPage() {
           </p>
 
           <textarea
+            value={growthAnswer}
+            onChange={(e) =>
+              setGrowthAnswer(e.target.value)
+            }
             className="w-full border rounded-lg p-3 mt-2"
             rows={4}
           />
         </div>
 
         <button
-          className="
-          bg-pink-500
-          text-white
-          px-6
-          py-3
-          rounded-lg
-          hover:bg-pink-600
-          "
+        onClick={handleSave}
+        className="
+        bg-pink-500
+        text-white
+        px-6
+        py-3
+        rounded-lg
+        hover:bg-pink-600
+        "
         >
-          Save My Petal 🌸
+        Save My Petal 🌸
         </button>
 
       </div>
