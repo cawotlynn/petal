@@ -1,31 +1,40 @@
 "use client";
 
 import { useState } from "react";
+import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
 export default function EntryPage() {
+  const params = useParams();
+  const dayNumber = Number(params.day);
+
   const [mood, setMood] = useState(0);
 const handleSave = async () => {
-  const { error } = await supabase
-    .from("entries")
-    .insert([
-      {
-        day: 5,
-        mood,
-        smile_answer: smileAnswer,
-        challenge_answer: challengeAnswer,
-        growth_answer: growthAnswer,
-      },
-    ]);
+    if (Number.isNaN(dayNumber)) {
+      alert("Invalid day in URL.");
+      return;
+    }
 
-  if (error) {
-  console.error(error);
-  alert(JSON.stringify(error));
-  return;
-}
+    const { error } = await supabase
+      .from("entries")
+      .insert([
+        {
+          day: dayNumber,
+          mood,
+          smile_answer: smileAnswer,
+          challenge_answer: challengeAnswer,
+          growth_answer: growthAnswer,
+        },
+      ]);
 
-  alert("Petal saved! 🌸");
-};
+    if (error) {
+      console.error(error);
+      alert(JSON.stringify(error));
+      return;
+    }
+
+    alert(`Petal for Day ${dayNumber} saved! 🌸`);
+  };
   const [smileAnswer, setSmileAnswer] = useState("");
   const [challengeAnswer, setChallengeAnswer] = useState("");
   const [growthAnswer, setGrowthAnswer] = useState("");
